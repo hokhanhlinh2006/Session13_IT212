@@ -1,0 +1,66 @@
+LỊCH SỬ CÁC PROMPT ĐIỀU HƯỚNG AI THIẾT KẾ HỆ THỐNG "KARA-SMART POS"
+------------------------------------------------------------------
+
+PROMPT 1: THIẾT LẬP VAI TRÒ & KHAI SƠ ĐỀ TÀI
+------------------------------------------------------------------
+Chào bạn, tôi là một chuyên viên tư vấn công nghệ và nhà phân tích hệ thống (IT Consultant & System Analyst). Tôi đang chuẩn bị thiết kế một hệ thống quản trị chuyên nghiệp cho chuỗi phòng hát Karaoke tầm trung đến cao cấp, kết hợp tính năng Đặt phòng trực tuyến (Booking) và Điểm bán hàng tại chỗ tại quầy (POS - Food & Beverage).
+Hệ thống này sẽ được gọi là "KARA-SMART POS".
+Để bắt đầu, tôi muốn bạn cùng tôi phân tích hệ thống này theo phương pháp Step-by-Step. Ở bước đầu tiên, hãy giúp tôi xác định:
+1. Danh sách ít nhất 3 Actors (đối tượng người dùng) chính của hệ thống kèm vai trò cụ thể.
+2. Danh sách ít nhất 3 phân hệ (Modules) cốt lõi để vận hành chuỗi phòng hát này.
+Lưu ý: Chỉ đưa ra danh sách tổng quan và giải thích ngắn gọn, chưa đi sâu vào chi tiết cơ sở dữ liệu hay sơ đồ. Hãy phản hồi để chúng ta cùng thảo luận tiếp.
+
+
+PROMPT 2: CHI TIẾT HÓA ACTORS & XÂY DỰNG USER STORIES
+------------------------------------------------------------------
+Cảm ơn bạn, danh sách 3 Actors (Khách hàng, Lễ tân/Thu ngân, Quản lý chi nhánh) và 3 phân hệ (Quản lý Đặt phòng, Bán hàng & Dịch vụ POS, Quản lý ca & Báo cáo doanh thu) rất hợp lý và thực tế.
+Bây giờ, chúng ta sẽ chuyển sang bước thứ hai: xây dựng các User Stories cho từng Actor này. Hãy viết tối thiểu 2 User Stories chi tiết cho mỗi Actor theo dạng định dạng chuẩn: "Là một [Actor], tôi muốn [Hành động] để [Lợi ích/Mục tiêu]" kèm theo danh sách các tiêu chí nghiệm thu (Acceptance Criteria) cụ thể cho mỗi câu chuyện. Đảm bảo phản ánh đúng thực tế vận hành chuỗi Karaoke như đặt cọc giữ phòng trực tuyến, tính tiền giờ động theo khung giờ vàng và gộp hóa đơn dịch vụ.
+
+
+PROMPT 3: THIẾT KẾ SƠ ĐỒ USE CASE VÀ ERD DẠNG MERMAID
+------------------------------------------------------------------
+Tuyệt vời. Nội dung User Stories rất thực tế và chi tiết. Thiết kế hệ thống cần được trực quan hóa để phục vụ cho đội ngũ phát triển. Tiếp theo, hãy giúp tôi:
+1. Viết mã Mermaid cho sơ đồ Use Case (Use Case Diagram) biểu diễn các mối quan hệ tác nhân chính giữa 3 Actors đã nêu và các chức năng cốt lõi (Module).
+2. Viết mã Mermaid cho sơ đồ quan hệ thực thể cơ sở dữ liệu (ERD - Entity Relationship Diagram). Thiết kế cần bao gồm các thực thể cốt lõi: Chi nhánh (Branch), Loại phòng (RoomType), Phòng (Room), Đặt phòng (Booking), Đơn gọi món (Order), Chi tiết đơn (OrderDetail), Thực đơn/Mặt hàng (MenuItem), Người dùng/Nhân viên (User), và Phiên làm việc ca trực (ActiveSession). Đảm bảo thể hiện đúng quan hệ 1-N và N-N giữa các bảng, khóa chính và khóa ngoại quan trọng.
+
+
+PROMPT 4: PHẢN HỒI ĐIỀU CHỈNH LOGIC VÀ NGHIỆP VỤ PHỨC TẠP (LOGICAL ITERATION)
+------------------------------------------------------------------
+Tôi đã xem qua thiết kế ERD và sơ đồ Use Case của bạn. Có một số điểm lỗi logic nghiệp vụ cần điều chỉnh như sau:
+1. Trong sơ đồ UseCase, bạn đang thiếu tác vụ cấu hình bảng giá thời gian động của Actor Quản lý chi nhánh. Hãy cập nhật tác vụ này liên kết đến Quản lý.
+2. Trong sơ đồ ERD, bảng Booking đang thiếu trường trạng thái (Status) để phân biệt đặt phòng tạm thời, đã đặt cọc, đang nhận phòng và đã hủy. Hãy thêm trường này và làm rõ các giá trị Enums của trạng thái (PENDING, DEPOSITED, ACTIVE, COMPLETED, CANCELLED).
+3. Đồng thời, bảng Order của phân hệ POS cần được sửa đổi. Hệ thống cần cho phép liên kết trực tiếp Order với một phiên Booking đang kích hoạt (Active Booking) hoặc Phòng (Room) tương ứng để khi khách hát xong, lễ tân có thể gộp toàn bộ hóa đơn dịch vụ (đồ ăn, thức uống, dụng cụ) đi kèm tiền giờ phòng của phòng đó vào chung một hóa đơn thanh toán (Hóa đơn tổng). Hãy tối ưu lại mối quan hệ này (nhân viên kết nối hoặc gộp đơn hàng).
+4. Hãy cập nhật lại mã Mermaid cho cả sơ đồ Use Case và sơ đồ ERD dựa trên các điểm điều chỉnh logic này.
+
+
+PROMPT 5: SOẠN THẢO CHI TIẾT CÁC QUY TẮC NGHIỆP VỤ (BUSINESS RULES)
+------------------------------------------------------------------
+Rất tốt. Thiết kế sơ đồ sau khi cập nhật đã logic, chặt chẽ và sát thực tế vận hành. Bây giờ, hãy đặc tả chi tiết các Quy tắc Nghiệp vụ (Business Rules) bắt buộc cho hệ thống. Bao gồm:
+1. Quy tắc Đặt phòng trực tuyến & Nhận phòng (Đặt cọc tối thiểu là bao nhiêu phần trăm tiền phòng giờ đầu? Hạn chót hủy đăng ký trước giờ hẹn bao lâu để được hoàn trả tiền cọc? Thời gian giữ phòng tối đa nếu khách đến trễ là bao lâu?).
+2. Quy tắc Tính tiền giờ hát động (Hãy xây dựng một bảng giá chi tiết minh họa. Ví dụ: Từ Thứ hai - Thứ sáu: 10:00 - 17:00 giá Standard, 17:00 - Midnight giá Gold tăng 40%. Ngày cuối tuần (T7, CN) tăng thêm 25% so với giá ngày thường. Phòng VIP giá cao hơn phòng Standard 50%).
+3. Quy tắc Nghiệp vụ POS & Quản lý Kho (Cơ chế tự động trừ kho nguyên liệu/đồ uống đóng chai. Quy trình xử lý khi khách hàng yêu cầu hủy món ăn/đồ uống đã chế biến xong).
+Hãy viết rõ ràng và phân tích dưới góc nhìn kỹ thuật hệ thống.
+
+
+PROMPT 6: SOẠN THẢO CÁC YÊU CẦU PHI CHỨC NĂNG (NON-FUNCTIONAL REQUIREMENTS)
+------------------------------------------------------------------
+Chúng ta đã đi qua tất cả các yêu cầu chức năng và nghiệp vụ logic. Để tài liệu đạt chuẩn SRS chuyên nghiệp, hãy soạn thảo phân khúc Yêu cầu phi chức năng (Non-Functional Requirements). Hãy phân tích kỹ các khía cạnh:
+1. Hiệu năng (Performance): Thời gian phản hồi của màn hình POS bán hàng, khả năng chịu tải đồng thời của hệ thống khi có nhiều phòng cùng thanh toán vào khung giờ cao điểm (ví dụ: ngày lễ, tối cuối tuần).
+2. Bảo mật (Security): Mã hóa mật khẩu và thông tin nhạy cảm định danh người dùng. Phân quyền chặt chẽ theo vai trò (RBAC). Lưu trữ lịch sử thao tác hệ thống (Audit Logs) để tránh trường hợp thu ngân gian lận sửa hóa đơn hay tự ý giảm giá.
+3. Độ tin cậy & Khả dụng (Reliability & Availability): Cơ chế hoạt động ngoại tuyến (Offline Mode) tạm thời của POS bán hàng tại chi nhánh khi mất kết nối Internet để không làm gián đoạn khách hàng, và tự động đồng bộ lại sau khi kết nối trực tuyến trở lại.
+
+
+PROMPT 7: TỔNG HỢP VÀ ĐỊNH DẠNG TÀI LIỆU SRS HOÀN CHỈNH (COMPILATION & FINAL FORMAT)
+------------------------------------------------------------------
+Tuyệt vời! Chúng ta đã hoàn thiện toàn bộ các nội dung từ nghiệp vụ, sơ đồ, quy tắc và đặc tả phi chức năng cho hệ thống KARA-SMART POS.
+Bây giờ, hãy tổng hợp tất cả các phân tích của chúng ta thành một tài liệu Đặc tả Yêu cầu Phần mềm (SRS - Software Requirements Specification) hoàn chỉnh và thống nhất duy nhất bằng tiếng Việt.
+Yêu cầu kiểm soát định dạng:
+1. Sắp xếp tài liệu theo bố cục khoa học:
+   - 1. Giới thiệu hệ thống & Bối cảnh
+   - 2. Các Actors & User Stories chi tiết (mỗi Actor 2 stories kèm Acceptance Criteria)
+   - 3. Các Phân hệ Chức năng Cốt lõi (Booking, POS, Ca trực & Báo cáo)
+   - 4. Sơ đồ Kiến trúc & Cơ sở dữ liệu (Nhúng mã sơ đồ Mermaid Use Case và ERD vào các khối code tương ứng)
+   - 5. Quy tắc Nghiệp vụ (Đặt cọc, tính tiền giờ động, trừ kho)
+   - 6. Yêu cầu Phi chức năng (Hiệu năng, bảo mật RBAC, Audit Log, Offline POS mode)
+2. Sử dụng ngôn từ chuyên nghiệp, học thuật của một IT Consultant / System Analyst.
+3. Tuyệt đối loại bỏ mọi câu hội thoại thừa của AI (không có các câu mở đầu/kết thúc như "Hôm nay tôi sẽ giúp...", "Dưới đây là tài liệu...", "Tôi hy vọng tài liệu này giúp ích cho bạn..."). Chỉ hiển thị nội dung tài liệu SRS từ tiêu đề lớn cho đến hết.
